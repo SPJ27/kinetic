@@ -9,6 +9,7 @@ const Navbar = ({image, admin}: {image: string; admin: boolean}) => {
         </div>
         <div className='flex items-center gap-2'>
             <Image src={image} alt="Profile" width={40} height={40} className='rounded-full '/>
+
         </div>
     </div>
   )

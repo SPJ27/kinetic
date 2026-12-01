@@ -1,16 +1,48 @@
-To run:
+# Kinetic
 
-1. start the dev server via npm run dev
-2. start the redis container via
-docker run -d \
-  --name bullmq-redis \
-  -p 6379:6379 \
-  redis:7
-3. start the worker via tsm workers/deployments.worker.ts
-4. for caddy docker 
+Kinetic is a nextjs based deployment platform to deploy nextjs apps, via github. What you do is you select a github repo, add the subdomain, add env vars, and deploy it!
 
+It is very simple as of now, but I am busy with some IRL stuff and other skills to learn, so I might pick upon this project later on.
 
-for redployment
-- create a new docker container, on a new port
-- if it is healthy, prune the old container (NOTE: add a new job in the prune queue only if the new container is healthy)
-- set previous deployment status to stopped
+## Current Features
+
+ - Deploying directly from github
+ - Storing build and runtime logs
+ - Redeployments
+ - Reverse Proxy
+ - Environment Variables
+
+## Features to work on
+[ ] setup CRON Jobs for metrics
+[ ] Improve Dashboard
+[ ] Build Project Dash
+    [ ] Build Logs
+    [ ] Runtime Logs
+    [ ] Website Snapshot
+    [ ] Usage Stats
+    [ ] Domains
+    [x] Environment Vars
+    [x] Delete
+    [x] Previous Deployments w Status
+    [x] Redeploy
+[ ] User Management
+[ ] Push Redeploys
+[ ] Jobs, Workers, and Queue Dashboard
+[ ] CLI Tool
+[ ] API Tool
+[ ] Overall Usage Stats
+[x] Add Search Features for Github Repos
+
+# Stack
+
+ - Next.js
+ - React
+ - Tailwind
+ - Shadcn UI
+ - Caddy
+ - BullMQ
+ - Redis
+ - Postgres (Neon)
+ - Drizzle
+ - Better Auth (For Github)
+

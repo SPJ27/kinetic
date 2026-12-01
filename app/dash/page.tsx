@@ -22,76 +22,76 @@ const page = async () => {
   }
 
 
-  const cpuHistory = [
-    { time: '00:00', usage: 12 },
-    { time: '04:00', usage: 8 },
-    { time: '08:00', usage: 24 },
-    { time: '12:00', usage: 67 },
-    { time: '16:00', usage: 42 },
-    { time: '20:00', usage: 81 },
-    { time: '24:00', usage: 36 },
-  ]
+  // const cpuHistory = [
+  //   { time: '00:00', usage: 12 },
+  //   { time: '04:00', usage: 8 },
+  //   { time: '08:00', usage: 24 },
+  //   { time: '12:00', usage: 67 },
+  //   { time: '16:00', usage: 42 },
+  //   { time: '20:00', usage: 81 },
+  //   { time: '24:00', usage: 36 },
+  // ]
 
-  const memoryHistory = [
-    { time: '00:00', usage: 42 },
-    { time: '04:00', usage: 43 },
-    { time: '08:00', usage: 47 },
-    { time: '12:00', usage: 52 },
-    { time: '16:00', usage: 49 },
-    { time: '20:00', usage: 61 },
-    { time: '24:00', usage: 58 },
-  ]
+  // const memoryHistory = [
+  //   { time: '00:00', usage: 42 },
+  //   { time: '04:00', usage: 43 },
+  //   { time: '08:00', usage: 47 },
+  //   { time: '12:00', usage: 52 },
+  //   { time: '16:00', usage: 49 },
+  //   { time: '20:00', usage: 61 },
+  //   { time: '24:00', usage: 58 },
+  // ]
 
-  const networkHistory = [
-    { time: '00:00', usage: 12 },
-    { time: '04:00', usage: 8 },
-    { time: '08:00', usage: 35 },
-    { time: '12:00', usage: 62 },
-    { time: '16:00', usage: 45 },
-    { time: '20:00', usage: 88 },
-    { time: '24:00', usage: 54 },
-  ]
+  // const networkHistory = [
+  //   { time: '00:00', usage: 12 },
+  //   { time: '04:00', usage: 8 },
+  //   { time: '08:00', usage: 35 },
+  //   { time: '12:00', usage: 62 },
+  //   { time: '16:00', usage: 45 },
+  //   { time: '20:00', usage: 88 },
+  //   { time: '24:00', usage: 54 },
+  // ]
 
-  const diskHistory = [
-    { time: '00:00', usage: 5 },
-    { time: '04:00', usage: 12 },
-    { time: '08:00', usage: 18 },
-    { time: '12:00', usage: 42 },
-    { time: '16:00', usage: 28 },
-    { time: '20:00', usage: 56 },
-    { time: '24:00', usage: 34 },
-  ]
+  // const diskHistory = [
+  //   { time: '00:00', usage: 5 },
+  //   { time: '04:00', usage: 12 },
+  //   { time: '08:00', usage: 18 },
+  //   { time: '12:00', usage: 42 },
+  //   { time: '16:00', usage: 28 },
+  //   { time: '20:00', usage: 56 },
+  //   { time: '24:00', usage: 34 },
+  // ]
 
-  const stats = [
-    {
-      title: 'CPU Usage',
-      value: '36.00%',
-      change: '↓ 8.2% from previous period',
-      desc: 'Processor utilization',
-      data: cpuHistory,
-    },
-    {
-      title: 'Memory Usage',
-      value: '594 MiB',
-      change: '58% of 1 GiB limit',
-      desc: 'Memory currently allocated',
-      data: memoryHistory,
-    },
-    {
-      title: 'Network I/O',
-      value: '128.4 MB',
-      change: '84.2 MB received · 44.2 MB sent',
-      desc: 'Cumulative network traffic',
-      data: networkHistory,
-    },
-    {
-      title: 'Block I/O',
-      value: '246.8 MB',
-      change: '198.4 MB read · 48.4 MB written',
-      desc: 'Cumulative disk read/write activity',
-      data: diskHistory,
-    }
-  ]
+  // const stats = [
+  //   {
+  //     title: 'CPU Usage',
+  //     value: '36.00%',
+  //     change: '↓ 8.2% from previous period',
+  //     desc: 'Processor utilization',
+  //     data: cpuHistory,
+  //   },
+  //   {
+  //     title: 'Memory Usage',
+  //     value: '594 MiB',
+  //     change: '58% of 1 GiB limit',
+  //     desc: 'Memory currently allocated',
+  //     data: memoryHistory,
+  //   },
+  //   {
+  //     title: 'Network I/O',
+  //     value: '128.4 MB',
+  //     change: '84.2 MB received · 44.2 MB sent',
+  //     desc: 'Cumulative network traffic',
+  //     data: networkHistory,
+  //   },
+  //   {
+  //     title: 'Block I/O',
+  //     value: '246.8 MB',
+  //     change: '198.4 MB read · 48.4 MB written',
+  //     desc: 'Cumulative disk read/write activity',
+  //     data: diskHistory,
+  //   }
+  // ]
 
 
   const userProjects = await db.query.projects.findMany({
@@ -107,9 +107,9 @@ const page = async () => {
 
       <div className="mt-3 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
-        {stats.map((stat) => (
+        {/* {stats.map((stat) => (
           <Metrics key={stat.title} {...stat} />
-        ))}
+        ))} */}
       </div>
       <div className='text-[28px] flex items-center tracking-lightest mt-6 justify-between'>
         <h1>Projects</h1>
