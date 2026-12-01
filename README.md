@@ -33,7 +33,7 @@ It is very simple as of now, but I am busy with some IRL stuff and other skills 
 [ ] Overall Usage Stats
 [x] Add Search Features for Github Repos
 
-# Stack
+## Stack
 
  - Next.js
  - React
@@ -46,3 +46,15 @@ It is very simple as of now, but I am busy with some IRL stuff and other skills 
  - Drizzle
  - Better Auth (For Github)
 
+## How to Install
+
+1. ```bash
+git clone https://github.com/SPJ27/kinetic
+```
+2. ```bash
+chmod +x ./kinetic/install.sh
+```
+3. ```bash
+./kineitc/install.sh
+```
+4. The instructions will be prompted on the screen to setup kinetic
