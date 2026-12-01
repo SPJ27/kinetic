@@ -1,60 +1,71 @@
 # Kinetic
 
-Kinetic is a nextjs based deployment platform to deploy nextjs apps, via github. What you do is you select a github repo, add the subdomain, add env vars, and deploy it!
+Kinetic is a Next.js-based platform for deploying Next.js apps from GitHub. Select a GitHub repository, add a subdomain and environment variables, and deploy!
 
-It is very simple as of now, but I am busy with some IRL stuff and other skills to learn, so I might pick upon this project later on.
+The project is very simple for now. I'm currently busy with some personal commitments and learning other skills, but I may pick it up again later.
 
 ## Current Features
 
- - Deploying directly from github
- - Storing build and runtime logs
- - Redeployments
- - Reverse Proxy
- - Environment Variables
+- Direct deployment from GitHub
+- GitHub repository search
+- Build and runtime log storage
+- Redeployments
+- Reverse proxy
+- Environment variables
 
-## Features to work on
-[ ] setup CRON Jobs for metrics
-[ ] Improve Dashboard
-[ ] Build Project Dash
-    [ ] Build Logs
-    [ ] Runtime Logs
-    [ ] Website Snapshot
-    [ ] Usage Stats
-    [ ] Domains
-    [x] Environment Vars
-    [x] Delete
-    [x] Previous Deployments w Status
-    [x] Redeploy
-[ ] User Management
-[ ] Push Redeploys
-[ ] Jobs, Workers, and Queue Dashboard
-[ ] CLI Tool
-[ ] API Tool
-[ ] Overall Usage Stats
-[x] Add Search Features for Github Repos
+## Roadmap
 
-## Stack
+- [ ] Set up cron jobs for metrics
+- [ ] Improve the dashboard
+- [ ] Build the project dashboard
+  - [ ] Build logs
+  - [ ] Runtime logs
+  - [ ] Website snapshot
+  - [ ] Usage stats
+  - [ ] Domains
+  - [x] Environment variables
+  - [x] Project deletion
+  - [x] Previous deployments with status
+  - [x] Redeployment
+- [ ] User management
+- [ ] Push-triggered redeployments
+- [ ] Jobs, workers, and queues dashboard
+- [ ] CLI tool
+- [ ] API tool
+- [ ] Overall usage stats
+- [x] GitHub repository search
 
- - Next.js
- - React
- - Tailwind
- - Shadcn UI
- - Caddy
- - BullMQ
- - Redis
- - Postgres (Neon)
- - Drizzle
- - Better Auth (For Github)
+## Tech Stack
 
-## How to Install
+- [Next.js](https://nextjs.org/)
+- [React](https://react.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/)
+- [Caddy](https://caddyserver.com/)
+- [BullMQ](https://bullmq.io/)
+- [Redis](https://redis.io/)
+- [PostgreSQL](https://www.postgresql.org/) ([Neon](https://neon.com/))
+- [Drizzle ORM](https://orm.drizzle.team/)
+- [Better Auth](https://www.better-auth.com/) (GitHub authentication)
 
-1. ```bash
-git clone https://github.com/SPJ27/kinetic
-```
-2. ```bash
-chmod +x ./kinetic/install.sh
-```
-3. ```bash
-./kineitc/install.sh
-```
-4. The instructions will be prompted on the screen to setup kinetic
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/SPJ27/kinetic
+   ```
+
+2. Make the installation script executable:
+
+   ```bash
+   chmod +x ./kinetic/install.sh
+   ```
+
+3. Run the script:
+
+   ```bash
+   ./kinetic/install.sh
+   ```
+
+4. Follow the on-screen instructions to set up Kinetic.
