@@ -62,10 +62,32 @@ The project is very simple for now. I'm currently busy with some personal commit
    chmod +x ./kinetic/install.sh
    ```
 
-3. Run the script:
+5. Setup Env
+
+```
+NEON_AUTH_BASE_URL=
+NEON_AUTH_COOKIE_SECRET=
+
+DATABASE_URL=
+NEON_REALTIME_SECRET=
+NEXT_PUBLIC_NEON_REALTIME_URL=
+
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=
+
+REDIS_HOST=
+REDIS_PORT=
+
+GITHUB_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+
+ENV_ENCRYPTION_KEY = base64...
+```
+
+4. Run the script:
 
    ```bash
    ./kinetic/install.sh
    ```
 
-4. Follow the on-screen instructions to set up Kinetic.
+5. Follow the on-screen instructions to set up Kinetic.
