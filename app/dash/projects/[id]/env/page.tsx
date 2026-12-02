@@ -71,23 +71,10 @@ export default async function Page({
         ...(admin ? [{ label: 'Port', value: <span className="font-mono">{project.port}</span> }] : []),
     ]
     return (
-
-            <div className="ml-6 w-full">
-
-                {/* <Deployments project={project} />
-
-
-
-            <Domains />
-
-
-
+        <div className="ml-6 w-full">
             <label className="text-xs text-neutral-400 font-semibold">Environment Variables</label>
-
-                */}
             <EnvTextArea />
-
-            </div>
+        </div>
     )
 }
 
