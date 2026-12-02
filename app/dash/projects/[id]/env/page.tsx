@@ -26,50 +26,6 @@ export default async function Page({
 
     if (!project) return notFound()
 
-    const admin = session.user.role === 'admin'
-    const statusStyle: Record<string, string> = {
-        active: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-        failed: 'bg-red-50 text-red-700 ring-red-600/20',
-        pending: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-    }
-    const dotStyle: Record<string, string> = {
-        active: 'bg-emerald-500',
-        failed: 'bg-red-500',
-        building: 'bg-amber-500',
-    }
-
-    const latest = [...project.deployments].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0]
-    const liveHost = `${project.subdomain}.app.sakshamjain.dev`
-
-    const fields = [
-        {
-            label: 'Repository',
-            value: (
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-900">
-                    {project.githubUrl.replace('https://github.com/', '')} ↗
-                </a>
-            ),
-        },
-        {
-            label: 'Domain',
-            value: (
-                <a href={`https://${liveHost}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-900">
-                    {liveHost} ↗
-                </a>
-            ),
-        },
-        {
-            label: 'Commit',
-            value: <span className="font-mono">{project.commit?.substring(0, 7) ?? '-'}</span>,
-        },
-        {
-            label: 'Last deployed',
-            value: latest
-                ? new Date(latest.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-                : '-',
-        },
-        ...(admin ? [{ label: 'Port', value: <span className="font-mono">{project.port}</span> }] : []),
-    ]
     return (
         <div className="ml-6 w-full">
             <label className="text-xs text-neutral-400 font-semibold">Environment Variables</label>

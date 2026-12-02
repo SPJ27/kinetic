@@ -11,7 +11,6 @@ type Project = {
   id: string
   name: string
   githubUrl: string
-  subdomain: string
   userId: string
   status: string            
   createdAt: Date

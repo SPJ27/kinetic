@@ -124,7 +124,6 @@ const page = async () => {
             </div>
           <Link href={`/dash/projects/${project.id}`} className='flex flex-col'>
             <h1 className='text-[32px] font-bold mt-3 border-t border-neutral-100 pt-2'>{project.name}</h1>
-            <p className={`font-light text-xs text-neutral-400 border-b border-neutral-100 pb-4 ${inter.className}`}>{project.subdomain}.app.sakshamjain.dev</p>
           </Link>
             <div className={`font-light text-xs flex gap-1 items-center text-neutral-400 mt-2 ${inter.className}`}>
               {project.status === 'active' && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-500" />}

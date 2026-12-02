@@ -38,7 +38,6 @@ export default async function Page({
     }
 
     const latest = [...project.deployments].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0]
-    const liveHost = `${project.subdomain}.app.sakshamjain.dev`
 
     const fields = [
         {
@@ -49,14 +48,7 @@ export default async function Page({
                 </a>
             ),
         },
-        {
-            label: 'Domain',
-            value: (
-                <a href={`https://${liveHost}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-900">
-                    {liveHost} ↗
-                </a>
-            ),
-        },
+        
         {
             label: 'Commit',
             value: <span className="font-mono">{project.commit?.substring(0, 7) ?? '-'}</span>,

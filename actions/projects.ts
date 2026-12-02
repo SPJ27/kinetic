@@ -10,6 +10,7 @@ import { redirect } from "next/navigation";
 import { pruneQueue } from "@/queue/prune.queue";
 import { eq } from "drizzle-orm";
 import { refresh } from "next/cache";
+import {domains} from "@/db/schema/domains";
 
 export async function createProject(formData: FormData) {
     const session = await auth.api.getSession({ headers: await headers() });
@@ -17,9 +18,9 @@ export async function createProject(formData: FormData) {
 
 
     const githubUrl = formData.get("githubUrl") as string;
-    const subdomain = formData.get("subdomain") as string || "kinetic";
+    const domain = formData.get("domain") as string || "kinetic";
     const env = formData.get("env") as string || 'TEST_VALUE=123';
-    console.log({ githubUrl, subdomain, env })
+    console.log({ githubUrl, domain, env })
 
     const projectName = githubUrl
         .replace(/\/+$/, '')
@@ -40,6 +41,7 @@ export async function createProject(formData: FormData) {
     if (!/^[a-zA-Z0-9_-]+$/.test(projectName)) {
         throw new Error("Valid project name required");
     }
+    
     const projectId = crypto.randomUUID();
     const deploymentId = crypto.randomUUID();
     const imageName = `deployment-${deploymentId}`;
@@ -53,8 +55,12 @@ export async function createProject(formData: FormData) {
         githubUrl: githubUrl,
         dockerDeploymentId: deploymentId,
         userId: session.user.id,
-        subdomain,
         encryptedEnv,
+    }).returning()
+
+    const [domainRecord] = await db.insert(domains).values({
+        projectId: created.id,
+        domain,
     }).returning()
 
 

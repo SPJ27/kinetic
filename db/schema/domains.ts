@@ -8,9 +8,8 @@ export const domains = pgTable(
     id: text("id").primaryKey().$defaultFn(() => randomUUID()),
     projectId: text("project_id").notNull().references(() => projects.id, { onDelete: "cascade" }),
     verified: boolean("verified").notNull().default(false),
-
     createdAt: timestamp("created_at").defaultNow().notNull(),
-domain: text("domain").array().notNull().default([]),  
+    domain: text("domain").notNull(),  
     
   },
   (table) => [
