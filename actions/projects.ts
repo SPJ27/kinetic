@@ -101,7 +101,7 @@ export async function deleteProject(projectId: string) {
     refresh()
 }
 
-export async function redeployProject(projectId: string) {
+export async function redeployProject(projectId: string, env: string | null = null) {
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session) return
 
@@ -117,7 +117,10 @@ export async function redeployProject(projectId: string) {
 
     const imageName = `deployment-${deploymentId}`;
     const containerName = `container-${deploymentId}`;
-
+    if (env){
+        const encryptedEnv = encryptEnv(env, projectId)
+        const [updated] = await db.update(projects).set({ encryptedEnv }).where(eq(projects.id, projectId)).returning()
+    }
     const job = await deploymentQueue.add(
         "deploy-from-github",
         { githubUrl, projectName: project.name, projectId, deploymentId, imageName, containerName, redeploy: true, userId },

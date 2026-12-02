@@ -92,24 +92,8 @@ export default async function Page({
                 </div>
 <div className="mt-6 gap-2 flex">
                 <DeleteProject projectId={project.id} />
-                <Redeploy projectId={project.id} />
+                <Redeploy projectId={project.id}/>
             </div>
-                {/* <Deployments project={project} />
-
-
-
-
-
-
-            <label className="text-xs text-neutral-400 font-semibold">Environment Variables</label>
-
-
-
-            <EnvTextArea /> */}
-                {/* <div className="mt-6 gap-2 flex">
-                <DeleteProject projectId={project.id} />
-                <Redeploy projectId={project.id} />
-            </div> */}
             </div>
     )
 }

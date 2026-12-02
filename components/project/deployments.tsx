@@ -8,7 +8,7 @@ const Deployments = ({ project }: { project:  Project}) => {
     }
     return (
         <div>
-            <div className="mt-8 divide-y mb-6 divide-neutral-100 rounded-sm border border-neutral-200/80 bg-white">
+            <div className="divide-y mb-6 divide-neutral-100 rounded-sm border border-neutral-200/80 bg-white">
                 <p className="px-4 py-3 text-sm font-medium text-neutral-900">Deployments</p>
                 {project.deployments.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()).map((d) => (
                     <div key={d.id} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
