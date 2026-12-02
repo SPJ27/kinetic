@@ -12,6 +12,7 @@ The project is very simple for now. I'm currently busy with some personal commit
 - Redeployments
 - Reverse proxy
 - Environment variables
+- Add domains
 
 ## Roadmap
 
@@ -22,7 +23,7 @@ The project is very simple for now. I'm currently busy with some personal commit
   - [ ] Runtime logs
   - [ ] Website snapshot
   - [ ] Usage stats
-  - [ ] Domains
+  - [x] Domains
   - [x] Environment variables
   - [x] Project deletion
   - [x] Previous deployments with status
@@ -55,6 +56,9 @@ The project is very simple for now. I'm currently busy with some personal commit
    ```bash
    git clone https://github.com/SPJ27/kinetic
    ```
+
+   OR download the latest release
+
 
 2. Make the installation script executable:
 
