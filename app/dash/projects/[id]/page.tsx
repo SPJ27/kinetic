@@ -5,8 +5,8 @@ import { notFound } from "next/navigation"
 import { auth } from "@/lib/auth/auth"
 import { headers } from "next/headers"
 import { Inter, Instrument_Serif } from "next/font/google"
-import Link from "next/link"
-import { LayoutDashboard, Rocket, Globe, KeyRound, Settings } from "lucide-react"
+import DeleteProject from "@/components/delete-project"
+import Redeploy from "@/components/redeploy-project"
 
 const inter = Inter({ subsets: ["latin"] })
 const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400" })
@@ -90,12 +90,14 @@ export default async function Page({
                         ))}
                     </dl>
                 </div>
-
+<div className="mt-6 gap-2 flex">
+                <DeleteProject projectId={project.id} />
+                <Redeploy projectId={project.id} />
+            </div>
                 {/* <Deployments project={project} />
 
 
 
-            <Domains />
 
 
 

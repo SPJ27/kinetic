@@ -7,6 +7,7 @@ import { headers } from "next/headers"
 import { Inter, Instrument_Serif } from "next/font/google"
 import Link from "next/link"
 import { LayoutDashboard, Rocket, Globe, KeyRound, Settings } from "lucide-react"
+import EnvTextArea from "@/components/project/env-textarea"
 
 const inter = Inter({ subsets: ["latin"] })
 const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400" })
@@ -72,24 +73,6 @@ export default async function Page({
     return (
 
             <div className="ml-6 w-full">
-                <div className="mb-6 rounded-sm border border-neutral-200/80 bg-white">
-                    <div className="flex flex-wrap items-center gap-3 px-4 py-4">
-                        <h1 className={`text-4xl tracking-tight text-neutral-900 ${instrumentSerif.className}`}>{project.name}</h1>
-                        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ring-1 ring-inset ${statusStyle[project.status] ?? 'bg-neutral-50 text-neutral-600 ring-neutral-500/20'}`}>
-                            <span className={`h-1.5 w-1.5 rounded-full ${dotStyle[project.status] ?? 'bg-neutral-400'}`} />
-                            {project.status}
-                        </span>
-                    </div>
-
-                    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-neutral-100 px-4 py-3.5 sm:grid-cols-3 lg:grid-cols-5">
-                        {fields.map((f) => (
-                            <div key={f.label} className="min-w-0">
-                                <dt className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">{f.label}</dt>
-                                <dd className="mt-1 truncate text-xs text-neutral-700">{f.value}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                </div>
 
                 {/* <Deployments project={project} />
 
@@ -101,13 +84,9 @@ export default async function Page({
 
             <label className="text-xs text-neutral-400 font-semibold">Environment Variables</label>
 
+                */}
+            <EnvTextArea />
 
-
-            <EnvTextArea /> */}
-                {/* <div className="mt-6 gap-2 flex">
-                <DeleteProject projectId={project.id} />
-                <Redeploy projectId={project.id} />
-            </div> */}
             </div>
     )
 }

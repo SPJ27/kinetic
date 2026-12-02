@@ -38,9 +38,8 @@ export default async function Page({
     const items = [
         { label: "Overview", path: "", icon: LayoutDashboard },
         { label: "Deployments", path: "/deployments", icon: Rocket },
-        { label: "Domains", path: "/domains", icon: Globe },
+        // { label: "Domains", path: "/domains", icon: Globe },
         { label: "Environment", path: "/env", icon: KeyRound },
-        { label: "Settings", path: "/settings", icon: Settings },
     ]
     return (
         <div className={`mx-auto flex w-full max-w-6xl px-1 py-5 ${inter.className}`}>
