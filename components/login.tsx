@@ -10,7 +10,7 @@ const Login = () => {
             onClick={() =>
               authClient.signIn.social({
                 provider: 'github',
-                callbackURL: '/',
+                callbackURL: '/dash',
               })
             }
           >
