@@ -30,7 +30,7 @@ export default async function Page({
     return (
         <div className="ml-6 w-full">
             <label className="text-xs text-neutral-400 font-semibold">Environment Variables</label>
-            <Domains domains={project.domains}/>
+            <Domains projectId={project.id} domains={project.domains}/>
             
         </div>
     )
