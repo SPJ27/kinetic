@@ -9,7 +9,7 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const session = await requireSession()
   const admin = session?.user?.role === 'admin'
-
+  
   return (
     <html lang="en">
       <body className={instrumentSerif.className}>

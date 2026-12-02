@@ -34,7 +34,7 @@ export default async function Page({
     const project = await db.query.projects.findFirst({ where: and(eq(projects.id, id), eq(projects.userId, session.user.id)), with: { deployments: true, user: true } })
 
     if (!project) return notFound()
-
+    if (project.userId !== session.user.id && session.user.role !== 'admin') return notFound()
     const items = [
         { label: "Overview", path: "", icon: LayoutDashboard },
         { label: "Deployments", path: "/deployments", icon: Rocket },

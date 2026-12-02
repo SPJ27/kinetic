@@ -1,14 +1,18 @@
 import { db } from "@/db"
 
 export const generateCaddyFile = async () => {
-    const projects = await db.query.projects.findMany()
+    const domains = await db.query.domains.findMany({
+        with: {
+            project: true,
+        }
+    })
 
     const caddyfile = `kinetic.sakshamjain.dev {
         reverse_proxy localhost:3000
-    }` + projects.map((project) => {
+    }` + domains.map((domain) => {
         return `
-${project.subdomain}.kinetic.sakshamjain.dev {
-    reverse_proxy localhost:${project.port}
+${domain}.kinetic.sakshamjain.dev {
+    reverse_proxy localhost:${domain.project.port}
 }
             `
     }).join("\n")
